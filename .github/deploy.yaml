@@ -24,7 +24,7 @@ sources:
   tortoisebots:
     repository: TortoiseBots/TortoiseBots
     branch: main
-    pin: 4cf71c7a3b03ff867c2854a23284d3af9d08b5c3
+    pin: 76b35caf8ad837d26e8bf469c9309a6b111f306c
     cutoff: ce7de11130bbe48a4a4eac366158af47d8eb2e32
 
 # The server build checks the module configuration files and the module SQL it

@@ -1156,13 +1156,15 @@ AiPlayerbot.AhBot.RespectContentPhase = 1
 # Default on. SV = Sunnyglade Valley, BR = Blood Ring arena (max-level bots only).
 # Uses the native BattleGroundJoinAction/WorldSession handler path and the
 # copy-only BattleGroundMgr queued-participant snapshot from core #416. No
-# human-waiting queue means no bot queueing; otherwise bots match the observed
-# queue type/bracket and fill BOTH sides up to the core's match minimum plus 1
-# (e.g. AV 15 + 1), counting humans and bots already waiting, so a solo human's
-# own side reaches the minimum too and no bot-only second match is left
-# behind. Human demand is checked every 5 s with up to 10 bots per check (5 per
-# side), so a match forms within seconds; the interval/budget below pace only
-# the autonomous seeder (budget 0 still turns both off). Candidates are
+# human waiting in, or playing, a queue means no bot queueing; otherwise bots
+# match the observed queue type/bracket and fill BOTH sides up to the team size
+# minus the spare slots below (e.g. AV 39 bots a side), counting humans and
+# bots already in the match or waiting. A running match keeps being topped up
+# after launch. Real players always take the spare slots; when more queue than
+# the spare slots can take, a bot leaves the running match to free a slot.
+# Human demand is checked every 5 s with up to 10 bots per check (5 per side),
+# so a match forms within seconds; the interval/budget below pace only the
+# autonomous seeder (budget 0 still turns both off). Candidates are
 # in-memory and checked for level, alive/idle/not queued/not in a BG, no deserter/taxi, and no
 # active human master. WSG/AB group joins require every member to be a
 # service-owned Headless bot; AV and BR are always queued solo. Cadence is
@@ -1172,6 +1174,11 @@ AiPlayerbot.AhBot.RespectContentPhase = 1
 #AiPlayerbot.RandomBotBgEnabled = 1
 #AiPlayerbot.RandomBotBgQueueInterval = 30000
 #AiPlayerbot.RandomBotBgMaxQueuePerInterval = 1
+# Slots per side kept free of bots for real players (default 1 = a 39-bot AV
+# side). Players fill the spare slots without pushing bots out; each player
+# beyond the reserve makes one bot leave. Capped at team size minus match minimum.
+# Applies to every service battleground; 0 lets bots take the whole team.
+#AiPlayerbot.RandomBotBgSpareSlots = 1
 # Autonomous bot-only Warsong Gulch (default on). When no human waits in any
 # BG queue, seeds one 10v10 WSG in the most populated level bracket so pool
 # bots have matches of their own. Top-up batches accumulate until both sides
