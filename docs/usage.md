@@ -47,7 +47,10 @@ other things, a large number of random bots spawn, so adjust the file to your
 hardware and to your desired setup.
 [TortoiseBots' documentation][tortoisebots-docs] describes what the module can
 do and how to set it up. tortoise-deploy leaves out the optional TortoiseBots
-tools, such as the observability dashboard.
+tools, such as the observability dashboard. tortoise-deploy builds TortoiseBots
+from [an unmodified GitHub mirror][tortoisebots-mirror] of its repository,
+because the workflow tooling it uses currently supports only GitHub
+repositories as sources.
 
 If a module's configuration file is missing, the `mangosd` service stops before
 the server starts, tells you which file, and explains how to fix it. An update
@@ -449,7 +452,8 @@ responsible for securing them. tortoise-deploy does not support such a setup.
 [image-tortoise-server-versions]: https://github.com/mserajnik/tortoise-deploy/pkgs/container/tortoise-server/versions?filters%5Bversion_type%5D=tagged
 [mariadb-client]: https://mariadb.com/docs/server/clients-and-utilities/mariadb-client/mariadb-command-line-client
 [tortoise-wow-modules]: https://github.com/tortoise-wow/tortoise-wow/blob/main/modules/README.md
-[tortoisebots]: https://github.com/TortoiseBots/TortoiseBots
-[tortoisebots-docs]: https://github.com/TortoiseBots/TortoiseBots/tree/main/docs
+[tortoisebots]: https://gitlab.com/tortoisebots/TortoiseBots
+[tortoisebots-docs]: https://gitlab.com/tortoisebots/TortoiseBots/-/tree/main/docs
+[tortoisebots-mirror]: https://github.com/mserajnik/TortoiseBots
 [tw-mod-autoscale]: https://github.com/Penqle/tw-mod-autoscale
 [tw-mod-leech]: https://github.com/Penqle/tw-mod-leech

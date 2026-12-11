@@ -21,8 +21,11 @@ sources:
     repository: Penqle/tw-mod-leech
     branch: master
     pin: a3667c2c672b885fddc5afd76e48471dafa4eccc
+  # An unmodified mirror of https://gitlab.com/tortoisebots/TortoiseBots,
+  # because docker-deploy-workflows currently supports only GitHub repositories
+  # as sources.
   tortoisebots:
-    repository: TortoiseBots/TortoiseBots
+    repository: mserajnik/TortoiseBots
     branch: main
     pin: 76b35caf8ad837d26e8bf469c9309a6b111f306c
     cutoff: ce7de11130bbe48a4a4eac366158af47d8eb2e32
